@@ -1,0 +1,20 @@
+2026-12-03T03:10:01Z INFO  api: server started on port 8080
+2026-12-03T03:10:02Z INFO  db: connected to postgres (pool=10)
+2026-12-03T03:10:15Z DEBUG api: GET /health 200 1ms
+2026-12-03T03:10:42Z INFO  api: GET /orders 200 48ms
+2026-12-03T03:11:03Z WARN  api: GET /orders 200 912ms (slow request)
+2026-12-03T03:11:30Z INFO  api: POST /orders 201 63ms
+2026-12-03T03:12:11Z ERROR db: connection refused (host=10.0.0.5 port=5432)
+2026-12-03T03:12:11Z WARN  db: retrying in 1s (attempt 1/5)
+2026-12-03T03:12:12Z ERROR db: connection refused (host=10.0.0.5 port=5432)
+2026-12-03T03:12:12Z WARN  db: retrying in 2s (attempt 2/5)
+2026-12-03T03:12:14Z ERROR db: connection refused (host=10.0.0.5 port=5432)
+2026-12-03T03:12:14Z ERROR api: GET /orders 500 3ms (database unavailable)
+2026-12-03T03:12:15Z ERROR api: POST /orders 500 2ms (database unavailable)
+2026-12-03T03:12:18Z WARN  db: retrying in 4s (attempt 3/5)
+2026-12-03T03:12:22Z INFO  db: reconnected to postgres
+2026-12-03T03:12:23Z INFO  api: GET /orders 200 51ms
+2026-12-03T03:13:05Z DEBUG api: GET /health 200 1ms
+2026-12-03T03:13:40Z WARN  api: rate limit reached for client 203.0.113.7
+2026-12-03T03:14:02Z INFO  api: GET /orders 200 44ms
+2026-12-03T03:14:30Z INFO  api: server shutting down (SIGTERM)

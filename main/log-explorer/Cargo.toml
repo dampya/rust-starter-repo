@@ -1,0 +1,8 @@
+[package]
+name = "log-explorer"
+version = "0.1.0"
+edition = "2021"
+
+# No dependencies on purpose: session 1 uses only the standard library,
+# so the first build is instant and everything you see is plain Rust + OS calls.
+[dependencies]
