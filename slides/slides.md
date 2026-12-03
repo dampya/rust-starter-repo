@@ -374,87 +374,15 @@ In C this compiles, and reads **freed memory**. In Rust it **never builds**.
 
 <!-- end_slide -->
 
-Rust vs the attacks
-===================
-
-**Overflow and over-read**: indexing is bounds-checked.
-
-```rust
-let v = vec![1, 2, 3];
-let x = v[10];      // panics: index out of bounds. No silent corruption.
-```
-
-<!-- pause -->
-
-**Use after free**: the compiler refuses.
-
-```rust
-let s = String::from("hi");
-let t = s;           // ownership moves to t
-println!("{s}");     // error[E0382]: borrow of moved value: `s`
-```
-
-<!-- pause -->
-
-**Forgetting to free**: automatic when the owner goes out of scope.
-
-<!-- end_slide -->
-
-Three attacks, one answer each
-==============================
-
-| Attack | What Rust does |
-|---|---|
-| Buffer overflow | Bounds-checked: panic, not corruption |
-| Over-read (Heartbleed) | Slices know their length |
-| Use after free | Compiler rejects it |
-
-<!-- pause -->
-
-Still possible: **logic bugs**.
-
-<!-- end_slide -->
-
-Main features: explicit, not hidden
-===================================
+Main features
+=============
 
 * **No null.** A maybe-missing value is `Option<T>`, and you must handle it.
 * **No exceptions.** Failure is a value: `Result<T, E>`, and `?` passes it up.
 * **Immutable by default.** You write `mut` when something changes.
-* **`enum` + `match`.** The compiler checks you handled every case.
-
-```rust
-match level {
-    Level::Error => alert(),
-    Level::Warn  => note(),
-    Level::Info  => {}        // forget one and it will not compile
-}
-```
-
-<!-- end_slide -->
-
-Main features: speed and tooling
-================================
-
-* **Zero-cost abstractions.** Iterators compile down to what you would write by hand.
 * **Fearless concurrency.** The ownership rules also stop data races between threads.
 * **One tool for everything.** `cargo` builds, tests, formats, lints, manages dependencies.
 * **Single static binary.** No runtime to install. Copy it to a Linux VM and run it.
-
-<!-- end_slide -->
-
-Where Rust is used
-==================
-
-| Area | Examples |
-|---|---|
-| Command-line tools | ripgrep, many modern replacements for grep, find, cat |
-| Runtimes | Bun (2026 port) |
-| Infrastructure | Firecracker (AWS), Cloudflare Pingora |
-| Operating systems | Android, Linux kernel (Rust support for drivers) |
-| Also | WebAssembly, embedded, databases |
-
-<!-- speaker_note: Only claim what you are comfortable defending. These are widely documented, but verify the specifics you want to quote. -->
 
 <!-- end_slide -->
 
