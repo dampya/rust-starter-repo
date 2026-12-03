@@ -1,20 +1,32 @@
-# Rust Starter: OS Fundamentals and Observability
+# Why Everyone Wants to Rewrite It in Rust
 
-Session 1 of a series. Rust is the medium. The real subject is how an operating system
-works and how you investigate a running system when you have no observability platform.
+Session 1 of a series. A look at memory safety: why "rewrite it in Rust" became a meme, what
+memory bugs actually are, and how Rust prevents them. Then you set up Rust yourself, compile
+a small program, and run it.
 
 **Series goal:** build `log-explorer`, a single-binary log exploration tool. You copy it to a
 Linux VM, point it at application logs, and start investigating within minutes.
 
 ## Session 1 agenda (45 min)
 
-| Time | Segment | What we cover |
-|---|---|---|
-| 0-5 | The problem | A small team, a basic VM, no logging stack. Something breaks. SSH, `grep`, `awk`. Why is that slow and error-prone? |
-| 5-20 | OS fundamentals and observability | Processes, file descriptors, syscalls (`openat`, `read`, `write`), stdin/stdout/stderr, files and inodes (and why log rotation matters), user space vs kernel. Logs, metrics, traces: what each tells you and where logs come from. |
-| 20-32 | Rust basics | Only what the first program needs: ownership and borrowing, `Result` and `?`, iterators. Taught by writing the session's one task: **open a file, read it, print its lines** (`main/log-explorer/src/main.rs`). |
-| 32-40 | Setup and skeleton | Docker environment, `run.sh`, build and run the program, watch its syscalls with `strace`. |
-| 40-45 | Until next session | Homework and Q&A. |
+The deck is in `slides/slides.md` (27 slides).
+
+| Time | Segment | Slides | What we cover |
+|---|---|---|---|
+| 0-7 | The hype, and why now | 1-7 | The "rewrite it in Rust" meme. In 2026 AI made writing, and rewriting, code cheap. Case study: Bun ported from Zig to Rust, with the wins and the costs. "People say it is good. Let's see why." |
+| 7-19 | The memory problem | 8-17 | How common memory bugs are (Microsoft, Chromium, Android). Why C and C++ struggle. A quick stack and heap refresher. Three attacks: buffer overflow, over-read (Heartbleed), use after free. AI agents finding and exploiting such bugs (OpenAI vs the Linux kernel). Defences that make attacks harder but do not remove the bug. |
+| 19-29 | Rust's answer | 18-23 | The philosophy: safe and fast, checked at compile time. Ownership and borrowing. The borrow checker, with a dangling-reference example. Main features and honest limits. |
+| 29-45 | Hands-on | 24-27 | What we are building. Set up Rust yourself, compile the program, run it on `sample-logs/app.log`. Break it on purpose, and watch the system calls with `strace`. |
+
+## Present the deck
+
+The deck uses [presenterm](https://github.com/mfontanini/presenterm) (`brew install presenterm`
+on macOS, or `cargo install presenterm`).
+
+```sh
+cd slides
+presenterm slides.md
+```
 
 ## Hands-on today
 
@@ -114,4 +126,5 @@ run.sh                macOS/Linux launcher
 run.bat               Windows launcher
 main/log-explorer/    the Cargo project we build on
   sample-logs/        logs to practice on
+slides/slides.md      the session deck (presenterm)
 ```
